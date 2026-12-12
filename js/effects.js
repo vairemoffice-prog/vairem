@@ -315,15 +315,36 @@
     }
     const INPUTS = ['wheel', 'touchstart', 'pointerdown', 'mousedown', 'keydown'];
 
+    // Even pace with short eased ends. EASE is the share of the travel at each end that is eased (a quadratic
+    // ramp, so speed reaches 0 exactly at the turn); the middle runs at constant speed. invEaseEnds undoes it.
+    const EASE = 0.012;
+    function easeEnds(x) {
+      const k = EASE;
+      let g;
+      if (x < k) g = (x * x) / (2 * k);
+      else if (x <= 1 - k) g = x - k / 2;
+      else g = (1 - k) - ((1 - x) * (1 - x)) / (2 * k);
+      return g / (1 - k);
+    }
+    function invEaseEnds(f) {
+      const k = EASE;
+      const g = f * (1 - k);
+      if (g < k / 2) return Math.sqrt(2 * k * g);
+      if (g <= 1 - 1.5 * k) return g + k / 2;
+      return 1 - Math.sqrt(2 * k * ((1 - k) - g));
+    }
+
     function frame(now) {
       if (!running) return;
       const max = maxScroll();
       if (max < 50 || !document.getElementById('hero-region')) { stop(); return; }
       // somebody else moved the page (scrollbar drag, anchor jump, momentum): hand over control
       if (lastY >= 0 && Math.abs(window.scrollY - lastY) > 3) { stop(); return; }
-      // position follows a cosine: top -> bottom -> top; no abrupt stop at either end
-      const phase = phase0 + ((now - t0) / PERIOD) * Math.PI * 2;
-      const y = max * (0.5 - 0.5 * Math.cos(phase));
+      // top -> bottom -> top at an even pace; only the last EASE share of the travel at each end is eased,
+      // so the page turns round without the long crawl a cosine gives near the ends
+      const u = (((phase0 + (now - t0) / PERIOD) % 1) + 1) % 1; // 0..1 around one full trip
+      const tri = u < 0.5 ? 2 * u : 2 - 2 * u;                    // 0 -> 1 -> 0 at constant speed
+      const y = max * easeEnds(tri);
       window.scrollTo(0, y);
       lastY = window.scrollY;
       rafId = requestAnimationFrame(frame);
@@ -334,8 +355,8 @@
       running = true;
       const max = maxScroll();
       const y = window.scrollY;
-      // start from wherever the page is now
-      phase0 = Math.acos(Math.min(Math.max(1 - (2 * y) / Math.max(max, 1), -1), 1));
+      // start from wherever the page is now, heading down
+      phase0 = invEaseEnds(Math.min(Math.max(y / Math.max(max, 1), 0), 1)) / 2;
       t0 = performance.now();
       lastY = -1;
       rafId = requestAnimationFrame(frame);
