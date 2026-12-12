@@ -904,15 +904,32 @@
     const root = document.documentElement;
     const PARALLAX_FACTOR = 0.22;
     const PARALLAX_MAX_PX = 42;
+    const BLEED = 50; // the layer starts 50px above the viewport, like the old pseudo-element did
+
+    // The relief is a real layer moved with `transform` only. The old way (animating background-position on
+    // body::after) repainted the whole fixed photo on every scroll frame, which is what made scrolling
+    // stutter; a transform is handled by the compositor and costs no repaint.
+    const layer = document.createElement('div');
+    layer.className = 'bg-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(layer, document.body.firstChild);
+    root.classList.add('has-bg-layer');
+
     let ticking = false;
+    let layerH = 0, viewH = 0, maxScroll = 1;
+    function measure() {
+      layerH = layer.offsetHeight;
+      viewH = window.innerHeight;
+      maxScroll = Math.max(document.body.scrollHeight - viewH, 1);
+    }
 
     function update() {
       const scrollY = window.scrollY;
-      const maxScroll = Math.max(document.body.scrollHeight - window.innerHeight, 1);
       const progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
       const parallaxY = Math.min(scrollY * PARALLAX_FACTOR, PARALLAX_MAX_PX);
-      root.style.setProperty('--bg-scroll-progress', progress.toFixed(4));
-      root.style.setProperty('--bg-parallax-y', parallaxY.toFixed(1) + 'px');
+      // same position the old background-position produced: (container height - image height) * progress
+      const y = -BLEED + (viewH + 2 * BLEED - layerH) * progress + parallaxY;
+      layer.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
       ticking = false;
     }
 
@@ -922,7 +939,10 @@
         ticking = true;
       }
     }, { passive: true });
+    window.addEventListener('resize', () => { measure(); update(); });
+    if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); update(); }).observe(document.body);
 
+    measure();
     update();
   }
 

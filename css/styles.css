@@ -374,6 +374,33 @@ body::after {
     background-image: image-set(url('../assets/img/bg-floral-relief.webp') type('image/webp'), url('../assets/img/bg-floral-relief.jpg') type('image/jpeg'));
   }
 }
+/* The same relief as a real layer, moved by js/app.js with transform only (no repaint while scrolling).
+   Its height follows the image (3072 x 8316), its width is the viewport; the pseudo-element is hidden once
+   this layer exists. */
+.bg-layer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 3072 / 8316;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url('../assets/img/bg-floral-relief.jpg');
+  background-image: image-set(url('../assets/img/bg-floral-relief-1536.webp') type('image/webp'), url('../assets/img/bg-floral-relief.jpg') type('image/jpeg'));
+  transition: opacity 0.8s ease;
+}
+@media (min-width: 1600px), (min-width: 1000px) and (min-resolution: 1.5dppx) {
+  .bg-layer {
+    background-image: url('../assets/img/bg-floral-relief.jpg');
+    background-image: image-set(url('../assets/img/bg-floral-relief.webp') type('image/webp'), url('../assets/img/bg-floral-relief.jpg') type('image/jpeg'));
+  }
+}
+.has-bg-layer body::after { display: none; }
+[data-theme="night"] .bg-layer { opacity: 0; }
+
 /* night theme: plain solid --bg, no texture */
 [data-theme="night"] body::after {
   opacity: 0;
