@@ -348,7 +348,7 @@
     '.section-note', '.index-row--body', '.index-foot > span',
     '.karta-image-tag', '.karta-brand', '.karta-name', '.karta-thumb',
     '.karta-lede', '.spec', '.buy-box', '.karta-badges',
-    '.metoda-card',
+    '.metoda-index', '.metoda-title', '.metoda-copy',
     '.list-lede', '.list-form', '.list-note', '.archive-item',
     '.footer-grid > div', '.footer-bottom > span',
     '.cart-drawer-head > div', '.cart-item', '.cart-empty', '.cart-total-row', '.cart-drawer-note'

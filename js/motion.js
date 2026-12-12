@@ -127,49 +127,6 @@
     });
   });
 
-  // ---------- method titles: word mask. Each word rises out of its own clipped box as the card scrolls in ----------
-
-  safe('word mask', () => {
-    const tweens = [];
-    const wrapWords = el => {
-      const text = el.textContent.trim();
-      const frag = document.createDocumentFragment();
-      text.split(/\s+/).forEach((word, i) => {
-        if (i) frag.appendChild(document.createTextNode(' '));
-        const box = document.createElement('span');
-        box.className = 'mw';
-        const inner = document.createElement('span');
-        inner.className = 'mw-i';
-        inner.textContent = word;
-        box.appendChild(inner);
-        frag.appendChild(box);
-      });
-      el.replaceChildren(frag);
-    };
-    const build = () => {
-      tweens.splice(0).forEach(t => { if (t.scrollTrigger) t.scrollTrigger.kill(); t.kill(); });
-      document.querySelectorAll('.metoda-card').forEach(card => {
-        const title = card.querySelector('.metoda-title');
-        if (!title) return;
-        if (!title.querySelector('.mw')) wrapWords(title);
-        tweens.push(gsap.fromTo(title.querySelectorAll('.mw-i'), { yPercent: 115 }, {
-          yPercent: 0, ease: 'power4.out', stagger: 0.12,
-          scrollTrigger: { trigger: card, start: 'top 88%', end: 'top 50%', scrub: 0.6 }
-        }));
-      });
-    };
-    build();
-    // a language switch replaces the title text: wrap the new words and rebuild
-    let pending = 0;
-    const mo = new MutationObserver(() => {
-      if (document.querySelector('.metoda-title:not(:has(.mw))')) {
-        cancelAnimationFrame(pending);
-        pending = requestAnimationFrame(() => { build(); ScrollTrigger.refresh(); });
-      }
-    });
-    document.querySelectorAll('.metoda-title').forEach(t => mo.observe(t, { childList: true }));
-  });
-
   // ---------- theme: the page eases into night while the archive section is on screen ----------
 
   const archiveSection = document.getElementById('karta');
