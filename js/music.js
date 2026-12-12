@@ -257,9 +257,9 @@
     splash.innerHTML =
       '<img class="music-splash-logo music-splash-logo--day" src="' + LOGO_DAY + '" alt="Vairem" width="1195" height="777" decoding="async">' +
       '<img class="music-splash-logo music-splash-logo--night" src="' + LOGO_NIGHT + '" alt="" width="1195" height="777" decoding="async">' +
-      '<p class="music-splash-tag">' + (TAG[lang] || TAG.en) + '</p>' +
       '<button type="button" class="music-splash-enter mono"><span class="music-splash-enter-label">' + ENTER[lang] + '</span>' +
-      '<span class="music-splash-ring" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
+      '<span class="music-splash-ring" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>' +
+      '<p class="music-splash-tag">' + (TAG[lang] || TAG.en) + '</p>';
     // drifting particles belong to the night version of the entry screen only
     const night = document.documentElement.getAttribute('data-theme') === 'night';
     const dust = document.createElement('canvas');

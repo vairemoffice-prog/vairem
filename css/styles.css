@@ -1865,7 +1865,7 @@ main:focus { outline: none; }
 .music-splash-dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .music-splash-logo, .music-splash-tag, .music-splash-enter { position: relative; z-index: 1; }
 .music-splash-tag {
-  margin: -8px 0 0;
+  margin: 0;
   max-width: min(560px, 86vw);
   text-align: center;
   font-family: 'IBM Plex Mono', monospace;
@@ -1877,7 +1877,8 @@ main:focus { outline: none; }
 }
 .music-splash.is-visible .music-splash-tag { animation: splash-tag-in 2.4s ease 1.3s forwards; }
 @keyframes splash-tag-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 0.8; transform: none; } }
-.music-splash-enter { display: flex; align-items: center; gap: 16px; padding: 0; }
+/* the circle sits centred right under the signature, its label under it, then the tagline */
+.music-splash-enter { display: flex; flex-direction: column-reverse; align-items: center; gap: 12px; padding: 0; margin-top: -8px; }
 .music-splash-enter-label { font-size: 12px; letter-spacing: 0.3em; }
 .music-splash-ring {
   display: grid; place-items: center;
