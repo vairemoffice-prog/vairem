@@ -1836,6 +1836,33 @@ main:focus { outline: none; }
 }
 .music-splash-enter:hover { opacity: 1; }
 .music-splash-enter:focus-visible { outline: none; opacity: 1; }
+/* entry screen: drifting particles behind, tagline under the signature, round enter button */
+.music-splash-dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.music-splash-logo, .music-splash-tag, .music-splash-enter { position: relative; z-index: 1; }
+.music-splash-tag {
+  margin: -8px 0 0;
+  font-size: clamp(15px, 1.6vw, 19px);
+  letter-spacing: 0.04em;
+  color: var(--text);
+  opacity: 0;
+}
+.music-splash.is-visible .music-splash-tag { animation: splash-tag-in 2.4s ease 1.3s forwards; }
+@keyframes splash-tag-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 0.8; transform: none; } }
+.music-splash-enter { display: flex; align-items: center; gap: 16px; padding: 0; }
+.music-splash-enter-label { font-size: 12px; letter-spacing: 0.3em; }
+.music-splash-ring {
+  display: grid; place-items: center;
+  width: 64px; height: 64px;
+  border: 1px solid currentColor; border-radius: 50%;
+  transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1), background-color 0.3s ease, color 0.3s ease;
+}
+.music-splash-enter:hover .music-splash-ring, .music-splash-enter:focus-visible .music-splash-ring {
+  transform: scale(1.14); background: var(--pink-accent); color: var(--pink-accent-text); border-color: var(--pink-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-splash.is-visible .music-splash-tag { animation: none; opacity: 0.8; }
+  .music-splash-ring { transition: none; }
+}
 .music-splash-open { overflow: hidden; }
 /* the page waits invisibly under the welcome screen, then fades in as it dissolves */
 #page-content { transition: opacity 1.5s ease; }

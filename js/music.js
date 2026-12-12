@@ -158,7 +158,67 @@
   // gesture that lets the music start right away.
 
   const ENTER = { pl: 'WEJDŹ', en: 'ENTER', es: 'ENTRAR', uk: 'УВІЙТИ', fr: 'ENTRER' };
-  let splash = null, splashKey = null;
+  const TAG = { pl: 'Powietrze nie jest puste', en: 'Air is not empty' };
+  let splash = null, splashKey = null, stopDust = null;
+
+  // Slow ambient particles over the welcome screen (like dust in a still room); they drift up and
+  // step aside when the pointer comes close. Static (drawn once) with reduced motion. Returns a stop function.
+  function startDust(canvas, host) {
+    const ctx2 = canvas.getContext('2d');
+    if (!ctx2) return null;
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0, h = 0, raf = 0, mx = -999, my = -999;
+    const dots = [];
+    const colour = () => {
+      const night = document.documentElement.getAttribute('data-theme') === 'night';
+      return night ? ['168,186,203', '201,163,170'] : ['82,90,101', '201,163,170'];
+    };
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = host.clientWidth; h = host.clientHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function seed() {
+      dots.length = 0;
+      const n = Math.max(24, Math.min(70, Math.round(w * h / 18000)));
+      for (let i = 0; i < n; i++) {
+        dots.push({ x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 2.6,
+          vy: -(0.06 + Math.random() * 0.22), vx: (Math.random() - 0.5) * 0.12, a: 0.15 + Math.random() * 0.45,
+          pink: Math.random() < 0.22, ox: 0, oy: 0 });
+      }
+    }
+    function draw() {
+      const [dark, pink] = colour();
+      ctx2.clearRect(0, 0, w, h);
+      dots.forEach(d => {
+        if (!still) {
+          d.x += d.vx; d.y += d.vy;
+          if (d.y < -8) { d.y = h + 8; d.x = Math.random() * w; }
+          if (d.x < -8) d.x = w + 8; else if (d.x > w + 8) d.x = -8;
+          const dx = d.x + d.ox - mx, dy = d.y + d.oy - my, dist = Math.hypot(dx, dy);
+          if (dist < 110) { const f = (1 - dist / 110) * 1.6; d.ox += (dx / (dist || 1)) * f; d.oy += (dy / (dist || 1)) * f; }
+          d.ox *= 0.96; d.oy *= 0.96;
+        }
+        ctx2.beginPath();
+        ctx2.arc(d.x + d.ox, d.y + d.oy, d.r, 0, Math.PI * 2);
+        ctx2.fillStyle = 'rgba(' + (d.pink ? pink : dark) + ',' + d.a + ')';
+        ctx2.fill();
+      });
+      if (!still) raf = requestAnimationFrame(draw);
+    }
+    const onMove = e => { mx = e.clientX; my = e.clientY; };
+    const onResize = () => { resize(); seed(); if (still) draw(); };
+    resize(); seed(); draw();
+    if (!still) window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('resize', onResize);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('resize', onResize);
+    };
+  }
   const ENTERED_KEY = 'vairem-entered';
   const isHome = () => /(^|\/)(index\.html)?$/.test(location.pathname);
   const isReload = () => {
@@ -180,6 +240,7 @@
     el.classList.add('is-leaving');
     setTimeout(() => el.remove(), 1700);
     document.documentElement.classList.remove('music-splash-open');
+    setTimeout(() => { if (stopDust) { stopDust(); stopDust = null; } }, 1700);
     if (splashKey) document.removeEventListener('keydown', splashKey, true);
     splashKey = null;
   }
@@ -196,7 +257,13 @@
     splash.innerHTML =
       '<img class="music-splash-logo music-splash-logo--day" src="' + LOGO_DAY + '" alt="Vairem" width="1195" height="777" decoding="async">' +
       '<img class="music-splash-logo music-splash-logo--night" src="' + LOGO_NIGHT + '" alt="" width="1195" height="777" decoding="async">' +
-      '<button type="button" class="music-splash-enter mono">' + ENTER[lang] + '</button>';
+      '<p class="music-splash-tag">' + (TAG[lang] || TAG.en) + '</p>' +
+      '<button type="button" class="music-splash-enter mono"><span class="music-splash-enter-label">' + ENTER[lang] + '</span>' +
+      '<span class="music-splash-ring" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
+    const dust = document.createElement('canvas');
+    dust.className = 'music-splash-dust';
+    dust.setAttribute('aria-hidden', 'true');
+    splash.insertBefore(dust, splash.firstChild);
     // Any click/tap on the screen or any key (arrows, space, enter...) enters the site.
     const enter = () => {
       wanted = true;
@@ -214,6 +281,7 @@
     };
     document.addEventListener('keydown', splashKey, true);
     document.body.appendChild(splash);
+    stopDust = startDust(dust, splash); // needs the laid-out size, so only after it is in the page
     document.documentElement.classList.add('music-splash-open');
     requestAnimationFrame(() => splash && splash.classList.add('is-visible'));
     splash.querySelector('button').focus({ preventScroll: true });
