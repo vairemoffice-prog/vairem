@@ -245,13 +245,11 @@
       el.innerHTML = '';
       el.appendChild(frag);
 
-      // letters arrive in a random order (the --i delay index is shuffled); only the typed-out hero paragraph keeps reading order
-      if (!el.matches('.hero-lede')) {
-        const cs = el.querySelectorAll('.char');
-        const order = Array.from(cs, (_, k) => k);
-        for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
-        cs.forEach((ch, k) => ch.style.setProperty('--i', order[k]));
-      }
+      // letters arrive in a random order (the --i delay index is shuffled); every revealed text
+      const cs = el.querySelectorAll('.char');
+      const order = Array.from(cs, (_, k) => k);
+      for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+      cs.forEach((ch, k) => ch.style.setProperty('--i', order[k]));
       return true;
     }
 
