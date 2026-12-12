@@ -84,7 +84,6 @@
     // elements that name their action get a label next to the pointer (data-label-cursor / data-label-cursor-en
     // for English); these two are labelled here because they are built by script or are fixed controls
     const LABELS = [
-      ['.menu-toggle', 'PRZECIĄGNIJ', 'DRAG'],
       ['.hero-strip-cell', 'OTWÓRZ', 'OPEN']
     ];
     function labelFor(target) {

@@ -158,7 +158,7 @@
   // gesture that lets the music start right away.
 
   const ENTER = { pl: 'WEJDŹ', en: 'ENTER', es: 'ENTRAR', uk: 'УВІЙТИ', fr: 'ENTRER' };
-  const TAG = { pl: 'Powietrze nie jest puste', en: 'Air is not empty' };
+  const TAG = { pl: 'NISZOWE ZAPACHY DO WNĘTRZ · OBIEKTY ARTYSTYCZNE', en: 'NICHE HOME FRAGRANCES · ART OBJECTS' };
   let splash = null, splashKey = null, stopDust = null;
 
   // Slow ambient particles over the welcome screen (like dust in a still room); they drift up and
