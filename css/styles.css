@@ -1568,6 +1568,25 @@ header.legal-header .wrap, header.nf-header .wrap { height: 76px; flex-wrap: now
   transform: none;
 }
 
+/* section headings: letters also clear out of a light haze (headings only; blurring paragraph-length
+   text letter by letter is too heavy). Skipped entirely when the visitor prefers reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .section-title.reveal-chars .char,
+  .karta-title.reveal-chars .char,
+  .list-title.reveal-chars .char,
+  #page-content h2.reveal-chars .char,
+  #page-content h3.reveal-chars .char {
+    filter: blur(6px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.6, 0.2, 1), filter 0.9s ease;
+    transition-delay: calc(var(--group-delay, 0ms) + (var(--i, 0) * 22ms));
+  }
+  .section-title.reveal-chars.is-visible .char,
+  .karta-title.reveal-chars.is-visible .char,
+  .list-title.reveal-chars.is-visible .char,
+  #page-content h2.reveal-chars.is-visible .char,
+  #page-content h3.reveal-chars.is-visible .char { filter: none; }
+}
+
 /* the hero lede is typed out slowly, letter by letter; it starts almost at once */
 .hero-lede.reveal-chars .char {
   transform: none;
