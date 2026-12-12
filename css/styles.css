@@ -253,6 +253,25 @@
   --bar-lightest: #EEF2F5;
 }
 
+/* Colour tokens are registered so the day/night switch (button, or the scroll-driven shift into the
+   archive section) cross-fades instead of flipping. Without @property support it simply switches. */
+@property --bg { syntax: '<color>'; inherits: true; initial-value: #A8BACB; }
+@property --text { syntax: '<color>'; inherits: true; initial-value: #525A65; }
+@property --text-hover { syntax: '<color>'; inherits: true; initial-value: #6C7C88; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: #7A868F; }
+@property --muted-strong { syntax: '<color>'; inherits: true; initial-value: #6C7C88; }
+@property --border { syntax: '<color>'; inherits: true; initial-value: #6C7C88; }
+@property --border-light { syntax: '<color>'; inherits: true; initial-value: #8A93A0; }
+@property --border-strong { syntax: '<color>'; inherits: true; initial-value: #B9C4CC; }
+@property --row-bg { syntax: '<color>'; inherits: true; initial-value: #DCE6EE; }
+@property --row-hover { syntax: '<color>'; inherits: true; initial-value: #D8DBDE; }
+@property --dark { syntax: '<color>'; inherits: true; initial-value: #525A65; }
+@property --dark-hover { syntax: '<color>'; inherits: true; initial-value: #5E6773; }
+@property --tile-green-bg { syntax: '<color>'; inherits: true; initial-value: #E4EAEE; }
+@property --tile-green-text { syntax: '<color>'; inherits: true; initial-value: #525A65; }
+html { transition: --bg 0.8s ease, --text 0.8s ease, --text-hover 0.8s ease, --muted 0.8s ease, --muted-strong 0.8s ease, --border 0.8s ease, --border-light 0.8s ease, --border-strong 0.8s ease, --row-bg 0.8s ease, --row-hover 0.8s ease, --dark 0.8s ease, --dark-hover 0.8s ease, --tile-green-bg 0.8s ease, --tile-green-text 0.8s ease; }
+@media (prefers-reduced-motion: reduce) { html { transition: none; } }
+
 [data-theme="night"] {
   --green-accent: #A8BACB;
   --green-accent-hover: #C0CAD1;
@@ -344,7 +363,7 @@ body::after {
   background-size: 100% auto;
   background-position: center calc(var(--bg-scroll-progress) * 100%);
   transform: translateY(var(--bg-parallax-y));
-  transition: transform 0.1s linear;
+  transition: transform 0.1s linear, opacity 0.8s ease;
   pointer-events: none;
 }
 /* Wide or high-density screens get the 3072px-wide version; everyone else
@@ -357,7 +376,7 @@ body::after {
 }
 /* night theme: plain solid --bg, no texture */
 [data-theme="night"] body::after {
-  background-image: none;
+  opacity: 0;
 }
 
 a { color: var(--text); text-decoration: none; }
@@ -1568,6 +1587,35 @@ header.legal-header .wrap, header.nf-header .wrap { height: 76px; flex-wrap: now
   transform: none;
 }
 
+/* section headings: letters also clear out of a light haze (headings only; blurring paragraph-length
+   text letter by letter is too heavy). Skipped entirely when the visitor prefers reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .section-title.reveal-chars .char,
+  .karta-title.reveal-chars .char,
+  .list-title.reveal-chars .char,
+  #page-content h2.reveal-chars .char,
+  #page-content h3.reveal-chars .char {
+    filter: blur(6px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.6, 0.2, 1), filter 0.9s ease;
+    transition-delay: calc(var(--group-delay, 0ms) + (var(--i, 0) * 22ms));
+  }
+  .section-title.reveal-chars.is-visible .char,
+  .karta-title.reveal-chars.is-visible .char,
+  .list-title.reveal-chars.is-visible .char,
+  #page-content h2.reveal-chars.is-visible .char,
+  #page-content h3.reveal-chars.is-visible .char { filter: none; }
+}
+
+/* taut-air hairline under the hero (js/line.js) */
+.air-line { position: relative; height: 120px; margin: 0 var(--gutter, 24px); color: var(--text); }
+.air-line canvas { display: block; width: 100%; height: 100%; }
+/* no pointer to bend it on touch / narrow screens: a quiet hairline with less empty space around it */
+@media (hover: none), (max-width: 760px) { .air-line { height: 40px; } }
+
+/* word mask: each word of a method title rises out of its own clipped box while scrolling (js/motion.js) */
+.metoda-title .mw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.metoda-title .mw-i { display: inline-block; will-change: transform; }
+
 /* the hero lede is typed out slowly, letter by letter; it starts almost at once */
 .hero-lede.reveal-chars .char {
   transform: none;
@@ -1630,6 +1678,25 @@ header.legal-header .wrap, header.nf-header .wrap { height: 76px; flex-wrap: now
   transform: scaleX(-1) scale(1.7);
   background: var(--pink-cursor-hover);
 }
+/* label that grows next to the pointer over elements that name their action (js/effects.js) */
+.fx-cursor-label {
+  position: absolute;
+  left: 22px;
+  top: 18px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--pink-accent);
+  color: var(--pink-accent-text);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.6);
+  transform-origin: 0 0;
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.2, 1, 0.3, 1);
+}
+.fx-cursor--label .fx-cursor-label { opacity: 1; transform: none; }
 
 
 /* free-shipping progress bar (cart) */
@@ -1769,6 +1836,33 @@ main:focus { outline: none; }
 }
 .music-splash-enter:hover { opacity: 1; }
 .music-splash-enter:focus-visible { outline: none; opacity: 1; }
+/* entry screen: drifting particles behind, tagline under the signature, round enter button */
+.music-splash-dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.music-splash-logo, .music-splash-tag, .music-splash-enter { position: relative; z-index: 1; }
+.music-splash-tag {
+  margin: -8px 0 0;
+  font-size: clamp(15px, 1.6vw, 19px);
+  letter-spacing: 0.04em;
+  color: var(--text);
+  opacity: 0;
+}
+.music-splash.is-visible .music-splash-tag { animation: splash-tag-in 2.4s ease 1.3s forwards; }
+@keyframes splash-tag-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 0.8; transform: none; } }
+.music-splash-enter { display: flex; align-items: center; gap: 16px; padding: 0; }
+.music-splash-enter-label { font-size: 12px; letter-spacing: 0.3em; }
+.music-splash-ring {
+  display: grid; place-items: center;
+  width: 64px; height: 64px;
+  border: 1px solid currentColor; border-radius: 50%;
+  transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1), background-color 0.3s ease, color 0.3s ease;
+}
+.music-splash-enter:hover .music-splash-ring, .music-splash-enter:focus-visible .music-splash-ring {
+  transform: scale(1.14); background: var(--pink-accent); color: var(--pink-accent-text); border-color: var(--pink-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-splash.is-visible .music-splash-tag { animation: none; opacity: 0.8; }
+  .music-splash-ring { transition: none; }
+}
 .music-splash-open { overflow: hidden; }
 /* the page waits invisibly under the welcome screen, then fades in as it dissolves */
 #page-content { transition: opacity 1.5s ease; }

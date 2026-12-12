@@ -79,7 +79,25 @@
 
     const dot = document.createElement('div');
     dot.className = 'fx-cursor';
-    dot.innerHTML = '<span class="fx-cursor-arrow"></span>';
+    dot.innerHTML = '<span class="fx-cursor-arrow"></span><span class="fx-cursor-label"></span>';
+    const labelEl = dot.querySelector('.fx-cursor-label');
+    // elements that name their action get a label next to the pointer (data-label-cursor / data-label-cursor-en
+    // for English); these two are labelled here because they are built by script or are fixed controls
+    const LABELS = [
+      ['.menu-toggle', 'PRZECIĄGNIJ', 'DRAG'],
+      ['.hero-strip-cell', 'OTWÓRZ', 'OPEN']
+    ];
+    function labelFor(target) {
+      const own = target.closest('[data-label-cursor]');
+      if (own) {
+        const en = document.documentElement.lang === 'en' && own.getAttribute('data-label-cursor-en');
+        return en || own.getAttribute('data-label-cursor');
+      }
+      for (const [sel, pl, en] of LABELS) {
+        if (target.closest(sel)) return document.documentElement.lang === 'en' ? en : pl;
+      }
+      return '';
+    }
     document.body.appendChild(dot);
     document.documentElement.classList.add('fx-cursor-active');
 
@@ -98,6 +116,9 @@
 
     document.addEventListener('mouseover', e => {
       dot.classList.toggle('fx-cursor--hover', !!e.target.closest('a, button, .btn, [data-add], .music-splash'));
+      const label = labelFor(e.target);
+      if (label !== labelEl.textContent) labelEl.textContent = label;
+      dot.classList.toggle('fx-cursor--label', !!label);
     });
 
     function raf() {
@@ -224,6 +245,14 @@
       });
       el.innerHTML = '';
       el.appendChild(frag);
+
+      // headings: letters arrive in a random order (the --i delay index is shuffled); body text stays in reading order
+      if (el.matches('.section-title, .karta-title, .list-title, h2, h3')) {
+        const cs = el.querySelectorAll('.char');
+        const order = Array.from(cs, (_, k) => k);
+        for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+        cs.forEach((ch, k) => ch.style.setProperty('--i', order[k]));
+      }
       return true;
     }
 
