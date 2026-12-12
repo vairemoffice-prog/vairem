@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAIREM — podgląd systemu estetycznego</title>
+<style>
+@font-face{font-family:'Cabinet Grotesk';src:url('../assets/fonts/cabinet-grotesk-500.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'Cabinet Grotesk';src:url('../assets/fonts/cabinet-grotesk-800.woff2') format('woff2');font-weight:800}
+@font-face{font-family:'IBM Plex Mono';src:url('../assets/fonts/ibm-plex-mono-400-latin-ext.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Zeyada';src:url('../assets/fonts/zeyada-latin-ext.woff2') format('woff2')}
+:root{--bg:#A8BACB;--ink:#525A65;--deep:#1F252C;--mist:#E4EAEE;--rose:#DCC1C6;--rose2:#C9A3AA;--night:#171B22;--gold:#B9A27A}
+*{box-sizing:border-box;margin:0}
+body{background:#8E9FB0;color:var(--ink);font-family:'Cabinet Grotesk',Helvetica,Arial,sans-serif}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.hand{font-family:'Zeyada',cursive}
+/* etykiety podglądu */
+.step{max-width:1180px;margin:0 auto;padding:48px 24px 0}
+.tag{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;margin-bottom:14px;color:#F5F6F4}
+.tag b{font-size:13px;letter-spacing:.2em;font-family:'IBM Plex Mono',monospace;background:var(--deep);padding:5px 10px}
+.tag span{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;opacity:.9}
+.screen{position:relative;overflow:hidden;min-height:620px;box-shadow:0 30px 60px -30px #0007}
+/* 1 HERO */
+.hero{background:radial-gradient(120% 90% at 70% 20%,#C6D3DE,var(--bg) 60%,#8FA3B6);padding:34px 44px}
+.nav{display:flex;justify-content:space-between;color:var(--ink)}
+.hero h1{font-weight:800;font-size:clamp(54px,9vw,128px);line-height:.86;letter-spacing:-.04em;color:var(--deep);position:absolute}
+.hero .l1{left:44px;top:120px}.hero .l2{left:30%;top:250px;color:transparent;-webkit-text-stroke:1.5px var(--deep)}.hero .l3{left:14%;top:380px;transform:rotate(-2.5deg)}
+.hero .sub{position:absolute;right:44px;bottom:36px;max-width:260px;font-size:15px;line-height:1.5}
+.hero .sig{position:absolute;left:46px;bottom:34px;font-size:46px;color:var(--deep);transform:rotate(-4deg)}
+.blob{position:absolute;right:5%;top:80px;width:240px;height:330px;background:linear-gradient(160deg,#F2E5E8,var(--rose) 55%,var(--rose2));border-radius:58% 42% 48% 52%/38% 52% 48% 62%;opacity:.85;filter:blur(.3px);mix-blend-mode:multiply}
+.blob::after{content:"";position:absolute;inset:-14px;border:1px solid var(--ink);border-radius:inherit;opacity:.4;transform:rotate(6deg)}
+/* 2 KARTA */
+.card{background:var(--mist);display:grid;grid-template-columns:1.05fr 1fr;min-height:640px}
+.bottle{position:relative;background:linear-gradient(180deg,#D5DEE6,#BFCBD6);display:grid;place-items:center}
+.bottle .num{position:absolute;left:24px;top:22px;color:var(--ink)}
+.flask{width:150px;height:360px;background:linear-gradient(90deg,#ffffff88,#ffffff22 30%,#ffffff66);border:1px solid #525A6588;border-radius:46% 46% 38% 38%/22% 22% 14% 14%;position:relative;backdrop-filter:blur(2px)}
+.flask::before{content:"";position:absolute;left:30%;right:30%;top:-34px;height:40px;background:var(--ink);border-radius:6px}
+.flask i{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,#DCC1C688,#C9A3AA);border-radius:0 0 38% 38%/0 0 14% 14%}
+.flask em{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-90deg);font-style:normal;white-space:nowrap}
+.spec{padding:44px}
+.spec h2{font-size:64px;font-weight:800;letter-spacing:-.04em;color:var(--deep);line-height:1}
+.spec p.d{margin:14px 0 26px;font-size:16px;line-height:1.55;max-width:420px}
+.spec dl{display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--ink)}
+.spec dt,.spec dd{padding:11px 0;border-bottom:1px solid #525A6544}
+.spec dd{text-align:right;font-size:15px}
+.btn{display:inline-block;margin-top:26px;background:var(--deep);color:#F5F6F4;padding:15px 26px}
+.btn.alt{background:var(--rose);color:#3A2226;margin-left:8px}
+/* 3 TRZY ZASADY */
+.rules{background:var(--bg);padding:56px 44px}
+.rules h2{font-size:clamp(34px,5vw,64px);font-weight:500;letter-spacing:-.03em;color:var(--deep);max-width:620px;line-height:1}
+.row{display:grid;grid-template-columns:90px 1fr 1.3fr;gap:22px;padding:26px 0;border-top:1px solid var(--ink);align-items:start}
+.row:nth-child(odd){margin-left:70px}
+.row .n{font-size:54px;font-weight:800;color:transparent;-webkit-text-stroke:1px var(--ink);line-height:1}
+.row h3{font-size:24px;color:var(--deep);font-weight:500}
+.row p{font-size:15px;line-height:1.55}
+.orn{position:absolute;right:30px;top:30px;width:150px;height:150px;opacity:.55}
+/* 4 NOC */
+.night{background:radial-gradient(90% 80% at 50% 0%,#2C3340,var(--night) 70%);color:#C0CAD1;padding:56px 44px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.night h2{font-size:clamp(40px,5vw,72px);font-weight:500;letter-spacing:-.03em;color:#EEF1F3;line-height:1}
+.night .hand{font-size:42px;color:var(--rose2);margin-top:20px;transform:rotate(-3deg)}
+.arch{border:1px solid #C0CAD155;border-radius:50% 50% 0 0/38% 38% 0 0;padding:70px 34px 34px;position:relative;min-height:420px;background:
+ repeating-linear-gradient(45deg,transparent 0 14px,#C0CAD111 14px 15px),repeating-linear-gradient(-45deg,transparent 0 14px,#C0CAD111 14px 15px)}
+.arch::before{content:"";position:absolute;inset:10px;border:1px solid #B9A27A66;border-radius:inherit}
+.arch li{list-style:none;display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #C0CAD133;font-size:20px;color:#EEF1F3}
+.arch li span{color:var(--gold)}
+/* 5 LIST + STOPKA */
+.list{background:var(--rose);color:#3A2226;padding:56px 44px 28px}
+.list h2{font-size:clamp(34px,5vw,60px);font-weight:500;letter-spacing:-.03em;max-width:560px;line-height:1}
+.form{display:flex;max-width:520px;margin:26px 0 8px;border-bottom:1.5px solid #3A2226}
+.form span{flex:1;padding:14px 0;font-size:18px;opacity:.6}
+.form b{padding:14px 0;font-weight:500}
+.foot{display:flex;justify-content:space-between;margin-top:60px;border-top:1px solid #3A222655;padding-top:16px;opacity:.8}
+.note{max-width:1180px;margin:0 auto;padding:18px 24px 0;color:#F5F6F4;font-size:14px;line-height:1.55}
+.note u{text-decoration-color:var(--rose)}
+.end{max-width:1180px;margin:0 auto;padding:60px 24px 80px;color:#F5F6F4}
+.end h2{font-size:34px;margin-bottom:16px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.legend div{background:#0000002e;padding:14px 16px;font-size:14px;line-height:1.45}
+.legend b{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;margin-bottom:4px;color:var(--rose)}
+@media(max-width:820px){.card,.night{grid-template-columns:1fr}.row{grid-template-columns:50px 1fr}.row p{grid-column:2}.hero h1{position:static}.hero{padding:24px}.blob{display:none}.hero .sub,.hero .sig{position:static;margin-top:20px}.row:nth-child(odd){margin-left:0}}
+</style>
+</head>
+<body>
+
+<div class="step">
+  <div class="tag"><b>EKRAN 1 / 5</b><span>HERO · Editorial (fundament) + Biomorphism (plama) + Anti-design (rozsypany tytuł, jedno złamanie siatki)</span></div>
+  <div class="screen hero">
+    <div class="nav mono"><span>Menu</span><span>Vairem</span><span>Koszyk 0</span></div>
+    <div class="blob"></div>
+    <h1 class="l1">Powietrze</h1>
+    <h1 class="l2">nie jest</h1>
+    <h1 class="l3">puste</h1>
+    <div class="sig hand">Vairem</div>
+    <div class="sub"><div class="mono" style="margin-bottom:10px">Niszowe zapachy do wnętrz</div>Zapach skomponowany jako czysta forma, która powoli przenika do powietrza i zmienia sposób, w jaki odbieramy przestrzeń.</div>
+  </div>
+  <p class="note">Zostaje: paleta, grotesk, podpis. <u>Nowe:</u> jedna organiczna forma zamiast zdjęcia, kontur w drugim wymiarze, jeden wers tytułu tylko w obrysie. Anti-design to tylko to jedno rozsypanie.</p>
+</div>
+
+<div class="step">
+  <div class="tag"><b>EKRAN 2 / 5</b><span>KARTA ZAPACHU · Editorial + Wabi-sabi (materiał) + Medieval Futurism (numeracja jak w rękopisie)</span></div>
+  <div class="screen card">
+    <div class="bottle"><div class="num mono">Nr 017 · Archiwum snów</div>
+      <div class="flask"><i></i><em class="mono">Anamnesis · 200 ml</em></div></div>
+    <div class="spec">
+      <div class="mono" style="margin-bottom:10px">Zapach · 017</div>
+      <h2>Anamnesis</h2>
+      <p class="d">Zapach przypominania. Zaczyna się chłodem szkła, kończy się ciepłem, którego nie umiesz nazwać.</p>
+      <dl class="mono"><dt>Stężenie</dt><dd>0,8 %</dd><dt>Dyfuzja</dt><dd>pasywna, bez ciepła</dd><dt>Wnętrze</dt><dd>do 40 m²</dd><dt>Czas trwania</dt><dd>dwanaście tygodni</dd></dl>
+      <span class="btn mono">Do koszyka · 249 zł</span><span class="btn alt mono">Wypróbuj</span>
+    </div>
+  </div>
+  <p class="note">Karta wypełniona zamiast <u>[TAGLINE] / [OPIS] / [MW]</u>. Szkło ma lekką niedoskonałość i półprzezroczystość (wabi-sabi), a etykieta jest czytana bokiem jak marginalia.</p>
+</div>
+
+<div class="step">
+  <div class="tag"><b>EKRAN 3 / 5</b><span>TRZY ZASADY · Editorial + Chinoiserie (jeden ornament) + Anti-design (przesunięte rzędy)</span></div>
+  <div class="screen rules" style="min-height:560px">
+    <svg class="orn" viewBox="0 0 100 100" fill="none" stroke="#525A65" stroke-width="1"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="34"/><path d="M50 4v92M4 50h92M17 17l66 66M83 17L17 83"/><circle cx="50" cy="50" r="10"/></svg>
+    <div class="mono" style="margin-bottom:14px">Dyfuzja pasywna</div>
+    <h2>Trzy zasady. Nic ponad to.</h2>
+    <div style="margin-top:34px">
+      <div class="row"><div class="n">01</div><h3>Jedna wyraźna forma</h3><p>Każda kompozycja ma własną strukturę, charakter i sposób obecności w przestrzeni.</p></div>
+      <div class="row"><div class="n">02</div><h3>Bez dodatkowego źródła energii</h3><p>Nie potrzebuje ciepła, prądu ani rozpylania. Zapach uwalnia się naturalnie.</p></div>
+      <div class="row"><div class="n">03</div><h3>Powolna obecność</h3><p>Zamiast krótkiego efektu pojawia się stopniowo i pozostaje przez kolejne tygodnie.</p></div>
+    </div>
+  </div>
+  <p class="note">Ornament występuje <u>raz</u>, jest cienki i geometryczny, bez motywów kulturowych. Co drugi rząd jest przesunięty. To drugie, dopuszczalne złamanie siatki.</p>
+</div>
+
+<div class="step">
+  <div class="tag"><b>EKRAN 4 / 5</b><span>ARCHIWUM SNÓW (NOC) · Dark Romanticism + Uncanny Surrealism + Medieval Futurism (łuk, kratownica, złoto)</span></div>
+  <div class="screen night">
+    <div><div class="mono" style="color:#B9A27A;margin-bottom:16px">Archiwum snów</div><h2>Niektóre zapachy pamiętają to, czego ty już nie.</h2><div class="hand">017 — 086</div></div>
+    <ul class="arch"><li><span class="mono">017</span>Anamnesis</li><li><span class="mono">042</span>Nocturne</li><li><span class="mono">086</span>Liminal</li><li><span class="mono">…</span><em style="opacity:.6">kolejne w liście</em></li></ul>
+  </div>
+  <p class="note">Jedyna ciemna sekcja, kontrast do jasnej reszty. Łuk witrażowy i kratownica to „średniowiecze”, złote linie to „futuryzm”. Melancholia wynika z koloru i tekstu, nie z dekoracji.</p>
+</div>
+
+<div class="step">
+  <div class="tag"><b>EKRAN 5 / 5</b><span>LIST + STOPKA · Editorial + Wabi-sabi (ciepły róż, pustka) </span></div>
+  <div class="screen list" style="min-height:420px">
+    <div class="mono" style="margin-bottom:14px">vairem.pl/list · 4–5 wysyłek w roku</div>
+    <h2>List, kiedy pojawia się nowy zapach.</h2>
+    <p style="margin-top:12px;max-width:480px;line-height:1.5">Jeden zapach opowiedziany wprost, z powodem, dla którego zajęło to chwilę. Bez ofert, bez odliczania.</p>
+    <div class="form"><span>twój adres e-mail</span><b class="mono">Zapisz się →</b></div>
+    <div class="mono" style="font-size:10px;opacity:.7">Bez ofert. Wypisujesz się jednym kliknięciem.</div>
+    <div class="foot mono"><span>© 2026 Vairem</span><span>Warszawa · PL</span><span>Archiwum 017—086</span></div>
+  </div>
+  <p class="note">Spokojne domknięcie, bez ozdób. Różowy odpowiada za ciepło po nocnej sekcji.</p>
+</div>
+
+<div class="end">
+  <h2>Kto za co odpowiada</h2>
+  <div class="legend">
+    <div><b>EDITORIAL · 70%</b>Siatka, typografia, fotografia, puste pola.</div>
+    <div><b>WABI-SABI</b>Półprzezroczyste szkło, miękkie krawędzie, niedoskonałość.</div>
+    <div><b>DARK ROMANTICISM</b>Jedna ciemna sekcja i melancholijny tekst.</div>
+    <div><b>BIOMORPHISM</b>Plama w hero i kształt flakonu.</div>
+    <div><b>MEDIEVAL FUTURISM</b>Łuk, kratownica, numeracja, złote linie.</div>
+    <div><b>CHINOISERIE</b>Jeden cienki ornament, nigdy symbole.</div>
+    <div><b>ANTI-DESIGN</b>Maksymalnie jedno złamanie siatki na ekran.</div>
+    <div><b>UNCANNY / GROTESQUE</b>Wyłącznie w tekście i obrazach, nie w układzie.</div>
+  </div>
+</div>
+</body>
+</html>
