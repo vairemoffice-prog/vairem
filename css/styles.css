@@ -253,6 +253,25 @@
   --bar-lightest: #EEF2F5;
 }
 
+/* Colour tokens are registered so the day/night switch (button, or the scroll-driven shift into the
+   archive section) cross-fades instead of flipping. Without @property support it simply switches. */
+@property --bg { syntax: '<color>'; inherits: true; initial-value: #A8BACB; }
+@property --text { syntax: '<color>'; inherits: true; initial-value: #525A65; }
+@property --text-hover { syntax: '<color>'; inherits: true; initial-value: #6C7C88; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: #7A868F; }
+@property --muted-strong { syntax: '<color>'; inherits: true; initial-value: #6C7C88; }
+@property --border { syntax: '<color>'; inherits: true; initial-value: #6C7C88; }
+@property --border-light { syntax: '<color>'; inherits: true; initial-value: #8A93A0; }
+@property --border-strong { syntax: '<color>'; inherits: true; initial-value: #B9C4CC; }
+@property --row-bg { syntax: '<color>'; inherits: true; initial-value: #DCE6EE; }
+@property --row-hover { syntax: '<color>'; inherits: true; initial-value: #D8DBDE; }
+@property --dark { syntax: '<color>'; inherits: true; initial-value: #525A65; }
+@property --dark-hover { syntax: '<color>'; inherits: true; initial-value: #5E6773; }
+@property --tile-green-bg { syntax: '<color>'; inherits: true; initial-value: #E4EAEE; }
+@property --tile-green-text { syntax: '<color>'; inherits: true; initial-value: #525A65; }
+html { transition: --bg 0.8s ease, --text 0.8s ease, --text-hover 0.8s ease, --muted 0.8s ease, --muted-strong 0.8s ease, --border 0.8s ease, --border-light 0.8s ease, --border-strong 0.8s ease, --row-bg 0.8s ease, --row-hover 0.8s ease, --dark 0.8s ease, --dark-hover 0.8s ease, --tile-green-bg 0.8s ease, --tile-green-text 0.8s ease; }
+@media (prefers-reduced-motion: reduce) { html { transition: none; } }
+
 [data-theme="night"] {
   --green-accent: #A8BACB;
   --green-accent-hover: #C0CAD1;
@@ -344,7 +363,7 @@ body::after {
   background-size: 100% auto;
   background-position: center calc(var(--bg-scroll-progress) * 100%);
   transform: translateY(var(--bg-parallax-y));
-  transition: transform 0.1s linear;
+  transition: transform 0.1s linear, opacity 0.8s ease;
   pointer-events: none;
 }
 /* Wide or high-density screens get the 3072px-wide version; everyone else
@@ -357,7 +376,7 @@ body::after {
 }
 /* night theme: plain solid --bg, no texture */
 [data-theme="night"] body::after {
-  background-image: none;
+  opacity: 0;
 }
 
 a { color: var(--text); text-decoration: none; }
@@ -1657,6 +1676,25 @@ header.legal-header .wrap, header.nf-header .wrap { height: 76px; flex-wrap: now
   transform: scaleX(-1) scale(1.7);
   background: var(--pink-cursor-hover);
 }
+/* label that grows next to the pointer over elements that name their action (js/effects.js) */
+.fx-cursor-label {
+  position: absolute;
+  left: 22px;
+  top: 18px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--pink-accent);
+  color: var(--pink-accent-text);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.6);
+  transform-origin: 0 0;
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.2, 1, 0.3, 1);
+}
+.fx-cursor--label .fx-cursor-label { opacity: 1; transform: none; }
 
 
 /* free-shipping progress bar (cart) */

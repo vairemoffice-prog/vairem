@@ -986,14 +986,20 @@
     const btn = document.getElementById('theme-toggle');
     const root = document.documentElement;
 
-    function apply(theme) {
+    // persist=false is used by the scroll-driven shift (js/motion.js): it never overwrites the visitor's saved choice
+    let baseTheme = 'day';
+    let userChose = false;
+    function apply(theme, persist = true) {
       if (theme === 'night') {
         root.setAttribute('data-theme', 'night');
       } else {
         root.removeAttribute('data-theme');
       }
       btn.textContent = theme === 'night' ? t('theme.night') : t('theme.day');
-      try { localStorage.setItem('vairem-theme', theme); } catch (e) {}
+      if (persist) {
+        baseTheme = theme;
+        try { localStorage.setItem('vairem-theme', theme); } catch (e) {}
+      }
     }
 
     let saved = 'day';
@@ -1001,9 +1007,16 @@
     apply(saved);
 
     btn.addEventListener('click', () => {
+      userChose = true; // an explicit choice always wins over the automatic shift
       const current = root.getAttribute('data-theme') === 'night' ? 'night' : 'day';
       apply(current === 'night' ? 'day' : 'night');
     });
+
+    // night while the archive section is on screen, back to day after it; skipped for visitors who chose a theme
+    window.__vairemScrollTheme = on => {
+      if (userChose || baseTheme === 'night') return;
+      apply(on ? 'night' : 'day', false);
+    };
   }
 
   // ---------- newsletter ----------

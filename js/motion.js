@@ -170,6 +170,16 @@
     document.querySelectorAll('.metoda-title').forEach(t => mo.observe(t, { childList: true }));
   });
 
+  // ---------- theme: the page eases into night while the archive section is on screen ----------
+
+  const archiveSection = document.getElementById('karta');
+  if (archiveSection) safe('scroll theme', () => {
+    ScrollTrigger.create({
+      trigger: archiveSection, start: 'top 60%', end: 'bottom 40%',
+      onToggle: self => { if (window.__vairemScrollTheme) window.__vairemScrollTheme(self.isActive); }
+    });
+  });
+
   // ---------- worlds: a light mist over the method section (the background never darkens) ----------
 
   const metodaSection = document.getElementById('metoda');
