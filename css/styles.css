@@ -1609,6 +1609,8 @@ header.legal-header .wrap, header.nf-header .wrap { height: 76px; flex-wrap: now
 /* taut-air hairline under the hero (js/line.js) */
 .air-line { position: relative; height: 120px; margin: 0 var(--gutter, 24px); color: var(--text); }
 .air-line canvas { display: block; width: 100%; height: 100%; }
+/* no pointer to bend it on touch / narrow screens: a quiet hairline with less empty space around it */
+@media (hover: none), (max-width: 760px) { .air-line { height: 40px; } }
 
 /* word mask: each word of a method title rises out of its own clipped box while scrolling (js/motion.js) */
 .metoda-title .mw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
