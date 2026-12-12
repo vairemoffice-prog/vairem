@@ -224,6 +224,14 @@
       });
       el.innerHTML = '';
       el.appendChild(frag);
+
+      // headings: letters arrive in a random order (the --i delay index is shuffled); body text stays in reading order
+      if (el.matches('.section-title, .karta-title, .list-title, h2, h3')) {
+        const cs = el.querySelectorAll('.char');
+        const order = Array.from(cs, (_, k) => k);
+        for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+        cs.forEach((ch, k) => ch.style.setProperty('--i', order[k]));
+      }
       return true;
     }
 
