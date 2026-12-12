@@ -563,7 +563,7 @@ header.legal-header .wrap, header.nf-header .wrap { height: 76px; flex-wrap: now
 /* every page header uses the same logo size as the home page hero */
 .legal-header .brand-signature, .site-header .brand-signature, .nf-header .brand-signature { height: 58px; }
 @media (max-width: 860px) { .legal-header .brand-signature, .site-header .brand-signature, .nf-header .brand-signature { height: 48px; } }
-[data-theme="night"] .brand-signature { content: url('../assets/img/logo-vairem-signature-night.webp'); }
+[data-theme="night"] .brand-signature { content: url('../assets/img/logo-vairem-signature-night.webp?v=20261212l'); }
 .footer-brand-lockup { display: flex; align-items: center; gap: 10px; }
 
 /* header without the centre links (home page): logo left, controls right */
