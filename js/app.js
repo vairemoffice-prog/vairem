@@ -26,8 +26,8 @@
   // until then subscribe() just skips the network call.
   // Portal ID: Settings -> Account setup -> Account defaults.
   // Form GUID: the form's own Share/Embed panel.
-  const HUBSPOT_PORTAL_ID = '149428806';
-  const HUBSPOT_NEWSLETTER_FORM_ID = '8157ade5-4341-4c66-bbf5-c7e1f7c312ad';
+  const HUBSPOT_PORTAL_ID = '149444456';
+  const HUBSPOT_NEWSLETTER_FORM_ID = 'c7b9be6d-820a-4131-b637-7bbbe30637f7';
 
   // ---------- i18n ----------
 
