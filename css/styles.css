@@ -1174,6 +1174,7 @@ header.legal-header .wrap, header.nf-header .wrap { height: 76px; flex-wrap: now
 }
 .list-form button, .contact-form button { transition: transform 0.2s cubic-bezier(0.2, 1, 0.3, 1), background-color 0.2s ease; }
 .list-form button:hover { background: var(--pink-deep-hover); }
+.list-form button[disabled] { opacity: 0.6; cursor: progress; }
 .list-note { font-size: 10px; letter-spacing: 0.14em; color: var(--newsletter-copy); padding-top: 12px; }
 
 .contact-form {
