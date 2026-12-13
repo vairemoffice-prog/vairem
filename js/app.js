@@ -104,6 +104,7 @@
       'cart.title_tpl': n => `KOSZYK · ${n} POZ.`,
       'cart.empty': 'KOSZYK PUSTY — WYBIERZ ZWIĄZEK Z ARCHIWUM SNÓW.', 'cart.remove': 'USUŃ',
       'newsletter.subscribed': 'ZAPISANO ✓', 'newsletter.thanks': 'DZIĘKUJEMY — POTWIERDŹ LINK W POCZCIE.',
+      'newsletter.retry': 'SPRÓBUJ PONOWNIE', 'newsletter.error': 'NIE UDAŁO SIĘ ZAPISAĆ. SPRÓBUJ PONOWNIE ZA CHWILĘ LUB NAPISZ DO NAS.',
       'tile.weeks_suffix': 'TYG.', 'add_btn': 'DODAJ',
       'cookie.title': 'PLIKI COOKIE',
       'cookie.text': 'Używamy plików cookie, żeby zapamiętać Twój język, motyw i zawartość koszyka oraz zrozumieć, jak korzystasz ze strony. Bez zgody podstawowe funkcje nadal działają.',
@@ -176,6 +177,7 @@
       'cart.title_tpl': n => `CART · ${n} ITEMS`,
       'cart.empty': "CART EMPTY — CHOOSE A FRAGRANCE FROM THE DREAM ARCHIVE.", 'cart.remove': 'REMOVE',
       'newsletter.subscribed': 'SUBSCRIBED ✓', 'newsletter.thanks': 'THANK YOU — CONFIRM THE LINK IN YOUR INBOX.',
+      'newsletter.retry': 'TRY AGAIN', 'newsletter.error': 'COULD NOT SUBSCRIBE. PLEASE TRY AGAIN SHORTLY OR WRITE TO US.',
       'tile.weeks_suffix': 'WKS', 'add_btn': 'ADD',
       'cookie.title': 'COOKIES',
       'cookie.text': 'We use cookies to remember your language, theme and cart contents, and to understand how you use the site. Basic functions still work without consent.',
@@ -1044,23 +1046,41 @@
 
   // ---------- newsletter ----------
 
-  function subscribe(email) {
-    if (!email) return;
-    state.subscribed = true;
+  // The confirmation is shown only after HubSpot has accepted the signup. If it is refused (or the network is
+  // down) the visitor sees an error and can try again, instead of a false "subscribed".
+  async function subscribe(email) {
+    if (!email || state.subscribing) return;
+    state.subscribing = true;
     const btn = document.getElementById('newsletter-submit');
     const note = document.getElementById('newsletter-note');
-    btn.textContent = t('newsletter.subscribed');
-    note.textContent = t('newsletter.thanks');
+    btn.disabled = true;
 
-    if (HUBSPOT_PORTAL_ID && HUBSPOT_NEWSLETTER_FORM_ID) {
-      fetch(`https://api-eu1.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_NEWSLETTER_FORM_ID}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fields: [{ name: 'email', value: email }],
-          context: { pageUri: window.location.href, pageName: document.title }
-        })
-      }).catch(() => {}); // UI above already confirms the signup either way
+    try {
+      if (HUBSPOT_PORTAL_ID && HUBSPOT_NEWSLETTER_FORM_ID) {
+        const res = await fetch(`https://api-eu1.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_NEWSLETTER_FORM_ID}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fields: [{ name: 'email', value: email }],
+            context: { pageUri: window.location.href, pageName: document.title }
+          })
+        });
+        if (!res.ok) {
+          const detail = await res.text().catch(() => '');
+          if (window.console) console.warn('[newsletter] HubSpot refused the signup:', res.status, detail);
+          throw new Error('HubSpot ' + res.status);
+        }
+      }
+      state.subscribed = true;
+      btn.textContent = t('newsletter.subscribed');
+      note.textContent = t('newsletter.thanks');
+    } catch (err) {
+      if (window.console) console.warn('[newsletter] signup failed:', err);
+      btn.disabled = false;
+      btn.textContent = t('newsletter.retry');
+      note.textContent = t('newsletter.error');
+    } finally {
+      state.subscribing = false;
     }
   }
 
