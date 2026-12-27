@@ -2079,3 +2079,14 @@ h1.hero-title .char canvas { position: absolute; pointer-events: none; max-width
 /* kolor nici: przygaszony róż w dzień, pudrowy w nocy */
 h1.hero-title { --thread-color: #94525F; }
 [data-theme="night"] h1.hero-title { --thread-color: #DCC1C6; }
+
+/* !Sketchy Times (c) !Exclamachine, freeware; licencja: assets/fonts/sketchy-times-LICENSE.txt (pliku nie wolno modyfikować).
+   Tylko podstawowe litery łacińskie: w czcionce brak polskich znaków i cyrylicy, te zostają w Zeyada. */
+@font-face {
+  font-family: 'Sketchy Times';
+  src: url('../assets/fonts/sketchy-times-bold.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0020-007E;
+}
+.hero-title { font-family: 'Sketchy Times', 'Zeyada', 'Cabinet Grotesk', cursive; }
