@@ -2072,21 +2072,27 @@ main:focus { outline: none; }
 .legal-back:not(.page-bottom-back) { translate: 0 0; }
 @media (prefers-reduced-motion: reduce) { :root { --sx: 0.32; } }
 
-/* "Powietrze nie jest puste" wyszyte nitkami: litery rysuje js/embroidery.js na canvasie;
-   bez JS zostaje zwykły tekst. */
-h1.hero-title .char.is-stitched { position: relative; color: transparent; }
-h1.hero-title .char canvas { position: absolute; pointer-events: none; max-width: none; }
-/* kolor nici: szary, w nocy jasnoszary */
-h1.hero-title { --thread-color: #363D46; }
-[data-theme="night"] h1.hero-title { --thread-color: #C3C9D0; }
-
-/* !Sketchy Times (c) !Exclamachine, freeware; licencja: assets/fonts/sketchy-times-LICENSE.txt (pliku nie wolno modyfikować).
-   Tylko podstawowe litery łacińskie: w czcionce brak polskich znaków i cyrylicy, te zostają w Zeyada. */
-@font-face {
-  font-family: 'Sketchy Times';
-  src: url('../assets/fonts/sketchy-times-bold.ttf') format('truetype');
-  font-weight: 400;
-  font-display: swap;
-  unicode-range: U+0020-007E;
+/* Nagłówek jako grafika: kontury napisu w Scriptina Pro (assets/img/hero-title-*.svg).
+   Sam plik czcionki nie może trafić na stronę (licencja CheapProFonts). Tekst zostaje w h1
+   dla czytników ekranu i wyszukiwarek; kolor grafiki bierze się z --title-color. */
+#hero-type .hero-title--echo { display: none; }
+#hero-type h1.hero-title { font-size: 0; line-height: 0; color: transparent; --title-color: #363D46; }
+[data-theme="night"] #hero-type h1.hero-title { --title-color: #C3C9D0; }
+#hero-type h1.hero-title::after {
+  content: "";
+  width: min(84vw, 46vh);
+  aspect-ratio: 3489 / 5143;
+  background: var(--title-color);
+  -webkit-mask: url('../assets/img/hero-title-pl.svg') center / contain no-repeat;
+  mask: url('../assets/img/hero-title-pl.svg') center / contain no-repeat;
+  transition: opacity 1.6s ease, filter 1.6s ease;
 }
-.hero-title { font-family: 'Sketchy Times', 'Zeyada', 'Cabinet Grotesk', cursive; }
+:root[lang="en"] #hero-type h1.hero-title::after {
+  width: min(70vw, 34vh);
+  aspect-ratio: 2384 / 5018;
+  -webkit-mask-image: url('../assets/img/hero-title-en.svg');
+  mask-image: url('../assets/img/hero-title-en.svg');
+}
+#hero-type h1.hero-title.reveal-chars:not(.is-visible)::after,
+.music-splash-open #hero-type h1.hero-title::after { opacity: 0; filter: blur(10px); }
+@media (prefers-reduced-motion: reduce) { #hero-type h1.hero-title::after { transition: none; } }
