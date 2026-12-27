@@ -2071,3 +2071,20 @@ main:focus { outline: none; }
 .co-back-step, .page-bottom-back { translate: calc(6vw * var(--sx)) 0; }
 .legal-back:not(.page-bottom-back) { translate: 0 0; }
 @media (prefers-reduced-motion: reduce) { :root { --sx: 0.32; } }
+
+/* "Powietrze nie jest puste" wyszyte nitkami: same litery to ukośne ściegi (ścieg płaski),
+   z przerwami między wkłuciami i lekkim cieniem, który unosi nić nad tłem. */
+h1.hero-title .char {
+  --pitch: max(3px, 0.018em);
+  --stitch: max(12px, 0.085em);
+  color: transparent;
+  background:
+    repeating-linear-gradient(22deg, transparent 0 var(--stitch), var(--bg) var(--stitch) calc(var(--stitch) + var(--pitch) * 0.3), transparent calc(var(--stitch) + var(--pitch) * 0.3) calc(var(--stitch) + var(--pitch) * 0.45)),
+    repeating-linear-gradient(112deg,
+      var(--text) 0 calc(var(--pitch) * 0.45),
+      var(--text-hover) calc(var(--pitch) * 0.45) calc(var(--pitch) * 0.7),
+      transparent calc(var(--pitch) * 0.7) var(--pitch));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+h1.hero-title.reveal-chars.is-visible .char { filter: drop-shadow(1px 2px 1px rgba(20, 28, 38, 0.35)); }
