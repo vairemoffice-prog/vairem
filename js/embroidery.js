@@ -142,7 +142,7 @@
   var job = 0;
   function run() {
     var mine = ++job;
-    document.fonts.load('400 100px Zeyada').then(function () {
+    Promise.all([document.fonts.load('400 100px "Sketchy Times"'), document.fonts.load('400 100px Zeyada')]).then(function () {
       if (mine !== job) return;
       var probe = document.createElement('canvas').getContext('2d');
       probe.fillStyle = getComputedStyle(h1).getPropertyValue('--thread-color').trim() || getComputedStyle(h1).color;
