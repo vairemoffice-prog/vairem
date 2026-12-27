@@ -2077,7 +2077,7 @@ main:focus { outline: none; }
 h1.hero-title .char.is-stitched { position: relative; color: transparent; }
 h1.hero-title .char canvas { position: absolute; pointer-events: none; max-width: none; }
 /* kolor nici: szary, w nocy jasnoszary */
-h1.hero-title { --thread-color: #5B636D; }
+h1.hero-title { --thread-color: #363D46; }
 [data-theme="night"] h1.hero-title { --thread-color: #C3C9D0; }
 
 /* !Sketchy Times (c) !Exclamachine, freeware; licencja: assets/fonts/sketchy-times-LICENSE.txt (pliku nie wolno modyfikować).
