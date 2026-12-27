@@ -196,10 +196,10 @@
   --bg-parallax-y: 0px;
   --bg-scroll-progress: 0;
   --bg: #A8BACB;
-  --text: #525A65;
-  --text-hover: #6C7C88;
-  --muted: #7A868F;
-  --muted-strong: #6C7C88;
+  --text: #262D36;
+  --text-hover: #454F5A;
+  --muted: #414B55;
+  --muted-strong: #37414B;
 
   --border: #6C7C88;
   --border-light: #8A93A0;
@@ -256,10 +256,10 @@
 /* Colour tokens are registered so the day/night switch (button, or the scroll-driven shift into the
    archive section) cross-fades instead of flipping. Without @property support it simply switches. */
 @property --bg { syntax: '<color>'; inherits: true; initial-value: #A8BACB; }
-@property --text { syntax: '<color>'; inherits: true; initial-value: #525A65; }
-@property --text-hover { syntax: '<color>'; inherits: true; initial-value: #6C7C88; }
-@property --muted { syntax: '<color>'; inherits: true; initial-value: #7A868F; }
-@property --muted-strong { syntax: '<color>'; inherits: true; initial-value: #6C7C88; }
+@property --text { syntax: '<color>'; inherits: true; initial-value: #262D36; }
+@property --text-hover { syntax: '<color>'; inherits: true; initial-value: #454F5A; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: #414B55; }
+@property --muted-strong { syntax: '<color>'; inherits: true; initial-value: #37414B; }
 @property --border { syntax: '<color>'; inherits: true; initial-value: #6C7C88; }
 @property --border-light { syntax: '<color>'; inherits: true; initial-value: #8A93A0; }
 @property --border-strong { syntax: '<color>'; inherits: true; initial-value: #B9C4CC; }
@@ -315,7 +315,8 @@ html {
 }
 
 body {
-  font-family: 'Cabinet Grotesk', 'Space Grotesk', Helvetica, Arial, sans-serif;
+  font-family: 'Space Grotesk', 'Cabinet Grotesk', Helvetica, Arial, sans-serif;
+  font-weight: 500;
   color: var(--text);
   -webkit-font-smoothing: antialiased;
 }
