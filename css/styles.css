@@ -2071,3 +2071,11 @@ main:focus { outline: none; }
 .co-back-step, .page-bottom-back { translate: calc(6vw * var(--sx)) 0; }
 .legal-back:not(.page-bottom-back) { translate: 0 0; }
 @media (prefers-reduced-motion: reduce) { :root { --sx: 0.32; } }
+
+/* "Powietrze nie jest puste" wyszyte nitkami: litery rysuje js/embroidery.js na canvasie;
+   bez JS zostaje zwykły tekst. */
+h1.hero-title .char.is-stitched { position: relative; color: transparent; }
+h1.hero-title .char canvas { position: absolute; pointer-events: none; max-width: none; }
+/* kolor nici: przygaszony róż w dzień, pudrowy w nocy */
+h1.hero-title { --thread-color: #94525F; }
+[data-theme="night"] h1.hero-title { --thread-color: #DCC1C6; }
