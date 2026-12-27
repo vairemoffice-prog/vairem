@@ -145,7 +145,7 @@
     document.fonts.load('400 100px Zeyada').then(function () {
       if (mine !== job) return;
       var probe = document.createElement('canvas').getContext('2d');
-      probe.fillStyle = getComputedStyle(h1).color;
+      probe.fillStyle = getComputedStyle(h1).getPropertyValue('--thread-color').trim() || getComputedStyle(h1).color;
       probe.fillRect(0, 0, 1, 1);
       var color = Array.from(probe.getImageData(0, 0, 1, 1).data).slice(0, 3);
       var spans = Array.from(h1.querySelectorAll('.char'));
