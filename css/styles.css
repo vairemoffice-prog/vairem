@@ -2081,28 +2081,28 @@ main:focus { outline: none; }
 /* Wiersze rozrzucone po przekątnej; układ pionowy (telefon) i poziomy (komputer). */
 #hero-type h1.hero-title::after {
   content: "";
-  width: min(96vw, 62vh);
-  aspect-ratio: 3522 / 4573;
+  width: min(100vw, 68vh);
+  aspect-ratio: 3388 / 4573;
   background: var(--title-color);
   -webkit-mask: url('../assets/img/hero-title-pl-tall.svg') center / contain no-repeat;
   mask: url('../assets/img/hero-title-pl-tall.svg') center / contain no-repeat;
   transition: opacity 1.6s ease, filter 1.6s ease;
 }
 :root[lang="en"] #hero-type h1.hero-title::after {
-  width: min(80vw, 44vh);
-  aspect-ratio: 2355 / 4448;
+  width: min(90vw, 48vh);
+  aspect-ratio: 2266 / 4448;
   -webkit-mask-image: url('../assets/img/hero-title-en-tall.svg');
   mask-image: url('../assets/img/hero-title-en-tall.svg');
 }
 @media (min-aspect-ratio: 1/1) {
   #hero-type h1.hero-title::after {
-    width: min(92vw, 108vh);
+    width: min(99vw, 132vh);
     aspect-ratio: 6233 / 3773;
     -webkit-mask-image: url('../assets/img/hero-title-pl-wide.svg');
     mask-image: url('../assets/img/hero-title-pl-wide.svg');
   }
   :root[lang="en"] #hero-type h1.hero-title::after {
-    width: min(80vw, 76vh);
+    width: min(90vw, 92vh);
     aspect-ratio: 4158 / 3648;
     -webkit-mask-image: url('../assets/img/hero-title-en-wide.svg');
     mask-image: url('../assets/img/hero-title-en-wide.svg');
