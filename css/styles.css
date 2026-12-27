@@ -2076,9 +2076,9 @@ main:focus { outline: none; }
    bez JS zostaje zwykły tekst. */
 h1.hero-title .char.is-stitched { position: relative; color: transparent; }
 h1.hero-title .char canvas { position: absolute; pointer-events: none; max-width: none; }
-/* kolor nici: przygaszony róż w dzień, pudrowy w nocy */
-h1.hero-title { --thread-color: #94525F; }
-[data-theme="night"] h1.hero-title { --thread-color: #DCC1C6; }
+/* kolor nici: szary, w nocy jasnoszary */
+h1.hero-title { --thread-color: #5B636D; }
+[data-theme="night"] h1.hero-title { --thread-color: #C3C9D0; }
 
 /* !Sketchy Times (c) !Exclamachine, freeware; licencja: assets/fonts/sketchy-times-LICENSE.txt (pliku nie wolno modyfikować).
    Tylko podstawowe litery łacińskie: w czcionce brak polskich znaków i cyrylicy, te zostają w Zeyada. */
