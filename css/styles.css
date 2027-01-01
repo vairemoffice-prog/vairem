@@ -1951,6 +1951,18 @@ html:not([data-theme="night"]) .music-splash::before {
   .music-splash.is-visible .music-splash-tag { animation: none; opacity: 0.8; }
   .music-splash-ring { transition: none; }
 }
+/* the welcome screen's lettering has the same colour as the hero title: the signature image is hidden
+   (moved out of its own box) and its shape is painted with that colour through a mask */
+.music-splash { --title-color: #363D46; }
+[data-theme="night"] .music-splash { --title-color: #C3C9D0; }
+.music-splash-logo {
+  aspect-ratio: 1195 / 777;
+  object-position: -9999px 0;
+  background-color: var(--title-color);
+  -webkit-mask: url('../assets/img/logo-vairem-signature-1200.webp') center / contain no-repeat;
+  mask: url('../assets/img/logo-vairem-signature-1200.webp') center / contain no-repeat;
+}
+.music-splash-tag, .music-splash-enter { color: var(--title-color); }
 .music-splash-open { overflow: hidden; }
 /* the page waits invisibly under the welcome screen, then fades in as it dissolves */
 #page-content { transition: opacity 1.5s ease; }
