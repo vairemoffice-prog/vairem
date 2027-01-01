@@ -463,6 +463,7 @@
   function renderHeroTitleKinetic() {
     document.querySelectorAll('.hero-type .hero-title').forEach(el => {
       buildHeroTitleLines(el);
+      el.classList.remove('has-art');
       el.classList.add('reveal-chars');
       if (!el.dataset.revealObserved) {
         el.dataset.revealObserved = '1';
@@ -470,7 +471,77 @@
         else el.classList.add('is-visible');
       }
     });
+    renderHeroTitleArt();
   }
+
+  // The title is drawn as one SVG path. Split it into one small SVG per letter so it can
+  // arrive letter by letter, in random order, like the rest of the text. Until that has
+  // loaded (or if it fails) the CSS mask on h1::after shows the title as before.
+  const titleSources = {};
+
+  function splitLetters(d) {
+    const shapes = d.split(/(?=M)/).filter(part => part.trim()).map(part => {
+      const n = part.match(/-?\d*\.?\d+/g).map(Number);
+      const xs = n.filter((_, k) => k % 2 === 0);
+      const ys = n.filter((_, k) => k % 2 === 1);
+      return { d: part, pts: xs.map((x, k) => [x, ys[k]]), x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+    });
+    // inside = most of the shape's points lie within the other outline (a box test is not enough:
+    // the swashes of the capitals reach around neighbouring letters)
+    const within = ([x, y], poly) => poly.reduce((hit, [ax, ay], k) => {
+      const [bx, by] = poly[(k + poly.length - 1) % poly.length];
+      return (ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax ? !hit : hit;
+    }, false);
+    const inside = (a, b) => a.x0 >= b.x0 && a.x1 <= b.x1 && a.y0 >= b.y0 && a.y1 <= b.y1 &&
+      a.pts.filter(point => within(point, b.pts)).length > a.pts.length * 0.8;
+    shapes.sort((a, b) => (b.x1 - b.x0) * (b.y1 - b.y0) - (a.x1 - a.x0) * (a.y1 - a.y0));
+    const letters = [];
+    shapes.forEach(shape => {
+      // a hole (the inside of "o", "e", "P") stays with the letter around it
+      const owner = letters.find(letter => inside(shape, letter));
+      if (owner) owner.d += shape.d; // the outline keeps its own points for the test
+      else letters.push(shape);
+    });
+    return letters.map(letter => letter.d);
+  }
+
+  function renderHeroTitleArt() {
+    const title = document.querySelector('#hero-type h1.hero-title');
+    if (!title) return;
+    const mask = getComputedStyle(title, '::after');
+    const match = /url\(["']?([^"')]+\.svg)/.exec(mask.maskImage || mask.webkitMaskImage || '');
+    const old = title.querySelector('.hero-title-art');
+    const url = match ? match[1] : (old && old.dataset.src);
+    if (!url || (old && old.dataset.src === url)) return;
+    titleSources[url] = titleSources[url] || fetch(url).then(res => res.ok ? res.text() : Promise.reject(res.status));
+    titleSources[url].then(svg => {
+      const box = /viewBox="([^"]+)"/.exec(svg);
+      const path = / d="([^"]+)"/.exec(svg);
+      if (!box || !path) return;
+      const letters = splitLetters(path[1]);
+      const order = letters.map((_, k) => k);
+      for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+      const art = document.createElement('span');
+      art.className = 'hero-title-art';
+      art.dataset.src = url;
+      art.setAttribute('aria-hidden', 'true');
+      art.innerHTML = letters.map((d, k) =>
+        '<svg class="glyph" viewBox="' + box[1] + '" style="--i:' + order[k] + '" focusable="false"><path d="' + d + '"/></svg>').join('');
+      title.querySelectorAll('.hero-title-art').forEach(el => el.remove());
+      title.appendChild(art);
+      title.classList.add('has-art');
+    }).catch(() => { delete titleSources[url]; });
+  }
+
+  let titleArtTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(titleArtTimer);
+    titleArtTimer = setTimeout(() => {
+      // the mask URL follows the screen shape; read it again without the art rules in the way
+      const title = document.querySelector('#hero-type h1.hero-title');
+      if (title) { title.classList.remove('has-art'); renderHeroTitleArt(); if (title.querySelector('.hero-title-art')) title.classList.add('has-art'); }
+    }, 200);
+  });
 
   function applyReveal(root = document) {
     const groupIndex = new Map();

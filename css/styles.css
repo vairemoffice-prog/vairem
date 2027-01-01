@@ -2102,9 +2102,15 @@ html:not([data-theme="night"]) .music-splash::before {
 #hero-type h1.hero-title { font-size: 0; line-height: 0; color: transparent; --title-color: #363D46; }
 [data-theme="night"] #hero-type h1.hero-title { --title-color: #C3C9D0; }
 /* Wiersze rozrzucone po przekątnej; układ pionowy (telefon) i poziomy (komputer). */
+#hero-type h1.hero-title { --art-w: min(100vw, 68vh); }
+:root[lang="en"] #hero-type h1.hero-title { --art-w: min(90vw, 48vh); }
+@media (min-aspect-ratio: 1/1) {
+  #hero-type h1.hero-title { --art-w: min(99vw, 132vh); }
+  :root[lang="en"] #hero-type h1.hero-title { --art-w: min(90vw, 92vh); }
+}
 #hero-type h1.hero-title::after {
   content: "";
-  width: min(100vw, 68vh);
+  width: var(--art-w);
   aspect-ratio: 3388 / 4573;
   background: var(--title-color);
   -webkit-mask: url('../assets/img/hero-title-pl-tall.svg') center / contain no-repeat;
@@ -2112,20 +2118,17 @@ html:not([data-theme="night"]) .music-splash::before {
   transition: opacity 1.6s ease, filter 1.6s ease;
 }
 :root[lang="en"] #hero-type h1.hero-title::after {
-  width: min(90vw, 48vh);
   aspect-ratio: 2266 / 4448;
   -webkit-mask-image: url('../assets/img/hero-title-en-tall.svg');
   mask-image: url('../assets/img/hero-title-en-tall.svg');
 }
 @media (min-aspect-ratio: 1/1) {
   #hero-type h1.hero-title::after {
-    width: min(99vw, 132vh);
     aspect-ratio: 6233 / 3773;
     -webkit-mask-image: url('../assets/img/hero-title-pl-wide.svg');
     mask-image: url('../assets/img/hero-title-pl-wide.svg');
   }
   :root[lang="en"] #hero-type h1.hero-title::after {
-    width: min(90vw, 92vh);
     aspect-ratio: 4158 / 3648;
     -webkit-mask-image: url('../assets/img/hero-title-en-wide.svg');
     mask-image: url('../assets/img/hero-title-en-wide.svg');
@@ -2133,4 +2136,24 @@ html:not([data-theme="night"]) .music-splash::before {
 }
 #hero-type h1.hero-title.reveal-chars:not(.is-visible)::after,
 .music-splash-open #hero-type h1.hero-title::after { opacity: 0; filter: blur(10px); }
+
+/* the same graphic split into letters by js/app.js; each one condenses out of haze */
+#hero-type h1.hero-title.has-art::after { display: none; }
+#hero-type h1.has-art .hero-title-art { display: block; position: relative; width: var(--art-w); }
+.hero-title-art .glyph {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--title-color);
+  opacity: 0;
+  filter: blur(12px);
+  transition: opacity 1.1s ease, filter 1.1s ease;
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.hero-title-art .glyph + .glyph { position: absolute; left: 0; top: 0; }
+.hero-title.is-visible .hero-title-art .glyph { opacity: 1; filter: none; }
+.music-splash-open #hero-type .hero-title-art .glyph { opacity: 0; filter: blur(12px); transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-title-art .glyph { opacity: 1; filter: none; transition: none; }
+}
 @media (prefers-reduced-motion: reduce) { #hero-type h1.hero-title::after { transition: none; } }
