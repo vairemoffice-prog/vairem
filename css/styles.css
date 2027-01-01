@@ -2163,3 +2163,34 @@ html:not([data-theme="night"]) .music-splash::before {
   .hero-title-art .glyph { opacity: 1; filter: none; transition: none; }
 }
 @media (prefers-reduced-motion: reduce) { #hero-type h1.hero-title::after { transition: none; } }
+
+/* ---------- top bar, cart and menu in the page's own colour ---------- */
+/* the bar, the KOSZYK button and the MENU tab have no colour of their own: only frosted glass over the page */
+html:not([data-theme="night"]) .site-header,
+html:not([data-theme="night"]) .legal-header {
+  background: transparent;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+html .cart-btn,
+html .cart-btn:hover,
+html .menu-toggle,
+html .menu-toggle:hover {
+  background: transparent;
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--text) 35%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+html .cart-btn:hover,
+html .menu-toggle:hover { border-color: var(--text); }
+html .cart-badge { background: transparent; color: var(--text); }
+/* the open cart and menu panels: the page colour, frosted enough to stay readable */
+html .cart-drawer,
+html .menu-drawer {
+  background: rgba(213, 224, 233, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+html[data-theme="night"] .cart-drawer,
+html[data-theme="night"] .menu-drawer { background: rgba(43, 49, 58, 0.65); }
