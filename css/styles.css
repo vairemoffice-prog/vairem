@@ -2036,8 +2036,7 @@ html:not([data-theme="night"]) .music-splash::before {
   max-width: 32ch;
   text-align: left;
 }
-.hero-ctas { justify-content: flex-start; padding-left: calc(44vw * var(--sx) + 16px); }
-.hero-ctas .btn:last-child { translate: calc(9vw * var(--sx)) calc(34px * var(--sx)); }
+.hero-ctas { justify-content: center; }
 .hero-stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 2vw; background: none; border: 0; margin-top: 28px; padding-bottom: 110px; }
 @media (max-width: 900px) { .hero-stats { grid-template-columns: repeat(2, auto); padding-bottom: 70px; } }
 .stat { background: none; padding: 10px 6px; }
