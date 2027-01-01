@@ -521,6 +521,31 @@
       const path = / d="([^"]+)"/.exec(svg);
       if (!box || !path) return;
       const letters = splitLetters(path[1]);
+      // Polish title: the opening "P" of "Powietrze" is drawn much bigger. It grows up and to the
+      // left from its bottom right corner, and the viewBox widens to keep all of it on screen.
+      let view = box[1];
+      let capital = -1;
+      let capitalTransform = '';
+      if (url.includes('-pl-')) {
+        // the "P" is two outlines, the loop and the stem: join them so they scale and appear together
+        const [loop, stem] = path[1].split(/(?=M)/);
+        capital = letters.findIndex(d => d.includes(loop));
+        const other = letters.findIndex(d => d.includes(stem));
+        if (other !== capital) {
+          letters[capital] += letters[other];
+          letters.splice(other, 1);
+          if (other < capital) capital--;
+        }
+        const n = letters[capital].match(/-?\d*\.?\d+/g).map(Number);
+        const xs = n.filter((_, k) => k % 2 === 0);
+        const ys = n.filter((_, k) => k % 2 === 1);
+        const ax = Math.max(...xs), ay = Math.max(...ys), scale = 1.6;
+        capitalTransform = ' transform="translate(' + ax + ' ' + ay + ') scale(' + scale + ') translate(' + -ax + ' ' + -ay + ')"';
+        const [vx, vy, vw, vh] = view.split(/\s+/).map(Number);
+        const left = Math.min(vx, ax + (Math.min(...xs) - ax) * scale - 20);
+        const top = Math.min(vy, ay + (Math.min(...ys) - ay) * scale - 20);
+        view = [left, top, vx + vw - left, vy + vh - top].join(' ');
+      }
       const order = letters.map((_, k) => k);
       for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
       const art = document.createElement('span');
@@ -528,7 +553,8 @@
       art.dataset.src = url;
       art.setAttribute('aria-hidden', 'true');
       art.innerHTML = letters.map((d, k) =>
-        '<svg class="glyph" viewBox="' + box[1] + '" style="--i:' + order[k] + '" focusable="false"><path d="' + d + '"/></svg>').join('');
+        '<svg class="glyph" viewBox="' + view + '" style="--i:' + order[k] + '" focusable="false"><path d="' + d + '"' +
+        (k === capital ? capitalTransform : '') + '/></svg>').join('');
       title.querySelectorAll('.hero-title-art').forEach(el => el.remove());
       title.appendChild(art);
       title.classList.add('has-art');
