@@ -513,6 +513,8 @@
     const old = title.querySelector('.hero-title-art');
     const url = match ? match[1] : (old && old.dataset.src);
     if (!url || (old && old.dataset.src === url)) return;
+    // hold back the plain graphic while the letters load, so the title never pops in whole
+    title.classList.add('art-wait');
     titleSources[url] = titleSources[url] || fetch(url).then(res => res.ok ? res.text() : Promise.reject(res.status));
     titleSources[url].then(svg => {
       const box = /viewBox="([^"]+)"/.exec(svg);
@@ -530,7 +532,11 @@
       title.querySelectorAll('.hero-title-art').forEach(el => el.remove());
       title.appendChild(art);
       title.classList.add('has-art');
-    }).catch(() => { delete titleSources[url]; });
+      title.classList.remove('art-wait');
+      // let the hidden state apply first, otherwise letters added to a visible title would not animate
+      void art.offsetWidth;
+      requestAnimationFrame(() => art.classList.add('art-in'));
+    }).catch(() => { delete titleSources[url]; title.classList.remove('art-wait'); });
   }
 
   let titleArtTimer = 0;
