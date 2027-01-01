@@ -488,6 +488,10 @@ html:not([data-theme="night"])::after {
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }
+
+/* day theme: lighter frosted bar to match the lighter page */
+html:not([data-theme="night"]) .site-header,
+html:not([data-theme="night"]) .legal-header { background: rgba(255, 255, 255, 0.35); }
 [data-theme="night"] .legal-header {
   background: rgba(43, 49, 58, 0.16);
 }
@@ -1879,6 +1883,14 @@ main:focus { outline: none; }
   background-image: none;
 }
 .music-splash { cursor: pointer; }
+/* day theme: the same white veil as on the page behind */
+html:not([data-theme="night"]) .music-splash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
 .music-splash.is-visible { opacity: 1; }
 .music-splash-logo { width: min(280px, 62vw); height: auto; }
 .music-splash-logo--night { display: none; }
