@@ -195,7 +195,7 @@
 :root {
   --bg-parallax-y: 0px;
   --bg-scroll-progress: 0;
-  --bg: #A8BACB;
+  --bg: #C6D2DD;
   --text: #262D36;
   --text-hover: #454F5A;
   --muted: #414B55;
@@ -238,7 +238,7 @@
   --pink-cursor: #C9A3AA;
   --pink-cursor-hover: #D5B7BC;
 
-  --blue-panel: #A8BACB;
+  --blue-panel: #C6D2DD;
   --blue-panel-light: #E4EAEE;
 
   --tile-green-bg: #E4EAEE;
@@ -255,7 +255,7 @@
 
 /* Colour tokens are registered so the day/night switch (button, or the scroll-driven shift into the
    archive section) cross-fades instead of flipping. Without @property support it simply switches. */
-@property --bg { syntax: '<color>'; inherits: true; initial-value: #A8BACB; }
+@property --bg { syntax: '<color>'; inherits: true; initial-value: #C6D2DD; }
 @property --text { syntax: '<color>'; inherits: true; initial-value: #262D36; }
 @property --text-hover { syntax: '<color>'; inherits: true; initial-value: #454F5A; }
 @property --muted { syntax: '<color>'; inherits: true; initial-value: #414B55; }
@@ -454,6 +454,13 @@ html::after {
   pointer-events: none;
   background-image:
     linear-gradient(rgba(240, 246, 252, var(--mist-a, 0)), rgba(240, 246, 252, var(--mist-a, 0)));
+}
+
+/* day theme: a white veil lightens the relief photo while keeping its blue hue */
+html:not([data-theme="night"])::after {
+  background-image:
+    linear-gradient(rgba(240, 246, 252, var(--mist-a, 0)), rgba(240, 246, 252, var(--mist-a, 0))),
+    linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35));
 }
 
 /* ---------- header ---------- */
