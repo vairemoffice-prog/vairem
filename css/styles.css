@@ -456,11 +456,11 @@ html::after {
     linear-gradient(rgba(240, 246, 252, var(--mist-a, 0)), rgba(240, 246, 252, var(--mist-a, 0)));
 }
 
-/* day theme: a pale blue veil lightens the relief photo while keeping its blue hue */
+/* day theme: a white veil lightens the relief photo while keeping its blue hue */
 html:not([data-theme="night"])::after {
   background-image:
     linear-gradient(rgba(240, 246, 252, var(--mist-a, 0)), rgba(240, 246, 252, var(--mist-a, 0))),
-    linear-gradient(rgba(214, 233, 252, 0.45), rgba(214, 233, 252, 0.45));
+    linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35));
 }
 
 /* ---------- header ---------- */
