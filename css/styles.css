@@ -489,9 +489,13 @@ html:not([data-theme="night"])::after {
   -webkit-backdrop-filter: blur(4px);
 }
 
-/* day theme: lighter frosted bar to match the lighter page */
+/* day theme: no tint, so the bar has the page's own colour and is only frosted */
 html:not([data-theme="night"]) .site-header,
-html:not([data-theme="night"]) .legal-header { background: rgba(255, 255, 255, 0.35); }
+html:not([data-theme="night"]) .legal-header {
+  background: transparent;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
 [data-theme="night"] .legal-header {
   background: rgba(43, 49, 58, 0.16);
 }
