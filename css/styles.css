@@ -460,7 +460,7 @@ html::after {
 html:not([data-theme="night"])::after {
   background-image:
     linear-gradient(rgba(240, 246, 252, var(--mist-a, 0)), rgba(240, 246, 252, var(--mist-a, 0))),
-    linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35));
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55));
 }
 
 /* ---------- header ---------- */
@@ -1892,7 +1892,7 @@ html:not([data-theme="night"]) .music-splash::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.55);
   pointer-events: none;
 }
 .music-splash.is-visible { opacity: 1; }
